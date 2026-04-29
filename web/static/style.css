@@ -1,0 +1,254 @@
+/* General Styles */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Code Editor Styles */
+.CodeMirror {
+    height: 550px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+}
+
+/* Output Area Styles */
+.output-area {
+    height: 400px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Card Styles */
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Button Styles */
+.btn-primary {
+    width: 100%;
+}
+
+/* Error Modal Styles */
+.modal-content {
+    border-radius: 8px;
+}
+
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Tree Visualization Styles */
+.tree-container {
+    height: 650px;
+    overflow: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0 0 4px 4px;
+    background-color: #ffffff;
+    position: relative;
+}
+
+.tree-container svg {
+    display: block;
+    margin: 0;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+/* Improve button styling */
+.btn-group .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Card body adjustments */
+.card-body.p-0 {
+    padding: 0 !important;
+}
+
+/* Output area adjustments */
+.output-area {
+    height: 650px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border: none;
+    border-radius: 0;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+}
+
+.node circle {
+    fill: #fff;
+    stroke: #3498db;
+    stroke-width: 2px;
+    transition: all 0.3s ease;
+}
+
+.node circle:hover {
+    fill: #3498db;
+    stroke: #2980b9;
+    stroke-width: 3px;
+    cursor: pointer;
+}
+
+/* Background rectangles for better readability */
+.label-background {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.value-background {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.08));
+}
+
+/* Improve node circle styling */
+.node circle {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.node circle:hover {
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+}
+
+.node text {
+    font: 11px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    fill: #2c3e50;
+    pointer-events: none;
+    user-select: none;
+}
+
+.node text.node-label {
+    font-weight: 600;
+    font-size: 12px;
+    fill: #1a1a1a;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.node text.node-value {
+    font-size: 10px;
+    fill: #666666;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.link {
+    fill: none;
+    stroke: #bdc3c7;
+    stroke-width: 1.5px;
+    transition: stroke 0.3s ease;
+}
+
+.link:hover {
+    stroke: #3498db;
+    stroke-width: 2px;
+}
+
+/* Tooltip for tree nodes */
+.tooltip {
+    position: absolute;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tooltip.show {
+    opacity: 1;
+}
+
+/* View Toggle Buttons */
+.btn-group .btn-check:checked + .btn {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: white;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .col-md-4 {
+        margin-bottom: 1rem;
+    }
+    
+    .CodeMirror {
+        height: 300px;
+    }
+    
+    .output-area {
+        height: 300px;
+    }
+}
+
+#main-flex-container {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 70px);
+    min-height: 400px;
+    width: 100vw;
+    gap: 0;
+}
+.flex-panel {
+    flex: 1 1 0;
+    min-width: 220px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.gutter {
+    width: 8px;
+    background: #e0e0e0;
+    cursor: col-resize;
+    position: relative;
+    z-index: 10;
+    transition: background 0.2s;
+}
+.gutter:hover {
+    background: #bdbdbd;
+}
+
+#code-panel, #ast-panel, #ir-panel {
+    height: 100%;
+    overflow: hidden;
+}
+
+.card-body, .output-area, .tree-container {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+}
+
+/* Responsive: stack panels vertically on small screens */
+@media (max-width: 900px) {
+    #main-flex-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .gutter {
+        width: 100%;
+        height: 8px;
+        cursor: row-resize;
+    }
+}
